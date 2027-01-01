@@ -1,0 +1,14 @@
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.tmp
+# Saídas brutas por cenário (~1,2 GB) e registros intermediários: regeneráveis; os SHA-256 estão em inventory.csv
+results/**/scenario=*/
+results/**/_logs/
+results/**/_order.json
+results/**/_status.json
+results/**/*.pkl
+results/amostra/
+figuras_artigo/preview/

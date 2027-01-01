@@ -1,0 +1,25 @@
+# Amostra do artefato: célula "alta exposição, abort com alvo, p_f = 0,1" da campanha final (subconjunto exato de
+# final/diag.yaml, mesmas 20 sementes): sem resposta, com resposta e gêmeo limpo. 60 cenários, com os mesmos
+# identificadores da campanha, para comparação por SHA-256 com results/sbrc/final/diag/inventory.csv.
+campaign: sbrc_final_diag
+base:
+  topology: {family: ba, n: 12, param: 2}
+  profile: configs/nv_phenom_v2.yaml
+  p_fail: 0.0
+  traffic: {n_requests: 600, rate_per_s: 2, window_ps: 1000000000000, target_share: 0.0833333333, target_dest: uniform}
+  attack:
+    condition: none
+    target_mode: source
+    intensity: 1.0
+    placement: relay
+    target_choice: relayed
+    report_policy: honest
+    schedule: {model: onset_range, onset_frac: [0.2, 0.4], duration_frac: [0.4, 0.6]}
+  control: {mode: monitor, view: full, thresholds: calibrated, budget: 0.2, window_s: 60, step_s: 1, diagnose: true}
+levels:
+  p_fail: [0.1]
+arms:
+  - {traffic: {target_share: 0.3333333333, target_dest: via_attacker}, attack: {condition: abort}, control: {mode: monitor}}
+  - {traffic: {target_share: 0.3333333333, target_dest: via_attacker}, attack: {condition: abort}, control: {mode: respond}}
+  - {traffic: {target_share: 0.3333333333, target_dest: via_attacker}, attack: {condition: none}, control: {mode: monitor}}
+seeds: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
